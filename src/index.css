@@ -143,6 +143,24 @@
     color-scheme: dark;
 }
 
+/* Like-button pop: scales up and settles. 300ms keeps it under the touch
+   feedback window; `motion-reduce:animate-none` is applied on the icon. */
+@keyframes like-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@utility animate-like-pop {
+  animation: like-pop 300ms ease-out;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

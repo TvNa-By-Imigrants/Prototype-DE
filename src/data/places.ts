@@ -371,9 +371,37 @@ export const places: PlaceItem[] = [
     lng: 104.924,
     tags: ["coffee", "iced latte", "bkk1", "wifi"],
   },
+  {
+    id: "cadt-community-centre",
+    name: "CADT Community Centre",
+    area: "Chroy Changvar",
+    province: "Phnom Penh",
+    category: "Community Centre",
+    categoryId: "visit",
+    image: "/assets/cadtLerkEyVan.webp",
+    address: "Chroy Changvar, Phnom Penh",
+    description: "Community hub hosting volunteer drives and digital-skills programmes.",
+    tags: ["community", "volunteer", "cadt"],
+  },
+  {
+    id: "russian-market-ttp",
+    name: "Russian Market (TTP)",
+    area: "Toul Pong Peay",
+    province: "Phnom Penh",
+    category: "Market",
+    categoryId: "visit",
+    image: "/assets/klengofvintage.webp",
+    address: "St 155, Toul Pong Peay, Phnom Penh",
+    description: "Busy market known for vintage clothes, souvenirs and street food.",
+    tags: ["vintage", "thrift", "market"],
+  },
 ]
 
 /**
  * Official business partner places promoted on Home and throughout the app.
  */
 export const partneredPlaces = places.filter((p) => p.isPartnered === true)
+
+export function getPlaceById(id: string): PlaceItem | undefined {
+  return places.find((place) => place.id === id)
+}

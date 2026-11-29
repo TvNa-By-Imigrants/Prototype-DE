@@ -144,8 +144,8 @@ No new colours, no hex. `foreground`/`muted-foreground` for the borderless texta
 
 ## 10. Open questions for build
 
-1. **`FeedPost.image` is a single string.** The composer allows 4 photos, so the type needs `images: string[]` (and `FeedCard` a grid) before a created post can be rendered anywhere.
-2. **No destination page.** `/feed` is still `NotBuiltPage` and there is no post-detail screen, so a created post cannot be shown — submit is toast-only by design.
+1. ~~**`FeedPost.image` is a single string.**~~ **Resolved by DE-401:** now `FeedPost.images: string[]`, and the card/detail views render a swipeable gallery (`design/feed.md` §4).
+2. ~~**No destination page.**~~ **Resolved by DE-401:** `/feed` now renders `FeedPage` and cards open `PostDetailPage`. Wiring a newly created post into `feedPosts` is still future work — submit remains toast-only by design.
 3. **No upload endpoint.** The 900ms tile timer stands in for the upload response; real progress would need `XMLHttpRequest.upload.onprogress` (or a per-file state machine).
 4. **Character counting is UTF-16 `.length`.** Khmer combining marks are counted per code unit, so a visually short Khmer caption can hit 500 early. The hard cap is gone, but real product should count graphemes (`Intl.Segmenter`) so the number matches what the user sees.
 5. **Location list is a plain list, not a combobox** — no `role="listbox"`, no arrow-key navigation. Upgrade to `Popover` + `Command` when places become a network search.

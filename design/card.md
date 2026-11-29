@@ -47,35 +47,30 @@ Compact destination and partner card built from `Card` (`size="sm"`), `AspectRat
 
 ## 2. Feed Card (`FeedCard`)
 
-Community discovery card showcasing traveler posts, tips, and photo stories.
+Community discovery card showcasing traveler posts, tips, and photo stories. This is the **full-width card used only on `/feed`**; Home and the profile grid use the original compact `HomeFeedCard` (avatar row, `+N` photo badge, clamped title/description, muted location line, thumbs-up/comment/share footer). See `design/feed.md` for the full feed and post-detail layouts.
 
 ### Structure
 
 ```
 ┌─────────────────────────────────────────┐
-│ Image Container (AspectRatio 4:3)       │
-├─────────────────────────────────────────┤
-│ CardHeader                              │
-│   [Avatar] Author Name [✓]              │
-│   Post Title                            │
-│   Post Description (2-line max)         │
-├─────────────────────────────────────────┤
-│ CardFooter (3 equal-width ghost actions)│
-│   [👍 Likes]  [💬 Comments]  [👁 Views] │
+│ Header         [avatar] Name ✓ · 2h  … │
+│ ┌─────────────────────────────────────┐ │
+│ │ [Category]          photo 4:3      │ │
+│ └─────────────────────────────────────┘ │
+│ Title (24px)                            │
+│ Description (15px, foreground)          │
+│ ┌─────────────────────────────────────┐ │
+│ │ 📍 Place name   / Category · Area  › │ │
+│ └─────────────────────────────────────┘ │
+│ ♥ 210  💬 18  ↗    🔖  + Add to Plan   │
 └─────────────────────────────────────────┘
 ```
 
 ### Anatomy & Token Rules
 
-- **Surface & Shape:** `bg-card` (`--surface`), `rounded-xl`, `ring-1 ring-foreground/10` (`--border`).
-- **Media Zone:** `AspectRatio` at `4 / 3` (`ratio={4 / 3}`) with `object-cover`.
-- **Author Row:** Initial avatar circle (`bg-primary/10 text-primary`), author name, and optional verified check badge (`BadgeCheckIcon` in `text-primary`).
-- **Typography:**
-  - Post Title: `font-semibold text-foreground text-sm line-clamp-1`.
-  - Post Description: `text-xs sm:text-sm text-muted-foreground line-clamp-2`.
-- **Interaction Bar (`CardFooter`):**
-  - 3 equal-width ghost buttons (`flex-1`) in a Facebook-style engagement row:
-    - **Likes** (`ThumbsUpIcon`)
-    - **Comments** (`MessageSquareIcon`)
-    - **Views** (`EyeIcon`)
-  - Styled with `text-muted-foreground hover:text-foreground hover:bg-muted/60`.
+- **Surface & Shape:** `bg-card`, `rounded-3xl` (~24px), `ring-1 ring-border` and **no shadow**. `overflow-hidden`; the card itself has no padding — the header and text use `px-[18px]`, media and place link use `px-3` (12px inset).
+- **Media Zone:** plain 4:3 `object-cover` image, own `rounded-2xl`, `Badge` tag at top-left (`bg-primary text-primary-foreground`). No image → `bg-muted` placeholder with `ImageIcon`. Every feed tab uses this same full card; the carousel lives only in the post detail (`PostGallery`).
+- **Author Row:** `Avatar` with `AvatarFallback`, `size-11`; verified users get `ring-2 ring-primary ring-offset-2 ring-offset-card`. Name, `BadgeCheckIcon` and `· 2h` are inline in muted text. The overflow button is 44×44 with `aria-label="More options"`. Author, media and text are sibling buttons.
+- **Typography:** title `text-2xl font-semibold leading-tight` (`tracking-tight` in English only); description `text-[15px] leading-[1.55] text-foreground`.
+- **Place Link:** `<a>` with `border-border` → `hover:border-primary/50`, `rounded-2xl`, a `bg-primary/10 text-primary` 44px icon tile, bold name and a muted `Category · Area` meta line, chevron on the right. Opens the place detail page.
+- **Interaction Bar (`CardFooter`):** engagement left (`HeartIcon` + count, `MessageCircleIcon` + count, icon-only share), personal actions right (`ml-auto`, icon-only bookmark + plan pill). All 44px tall, toggles with `aria-pressed`. Views are only in the detail meta line.

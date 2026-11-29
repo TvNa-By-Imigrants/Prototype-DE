@@ -6,12 +6,17 @@ import {
   SearchXIcon,
 } from "lucide-react"
 
-import { FeedCard, PlanCard } from "@/components/cards"
+import { HomeFeedCard, PlanCard } from "@/components/cards"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { curatedPlans, postsByHandle, type Profile } from "@/data"
+import {
+  curatedPlans,
+  postsByHandle,
+  type FeedPost,
+  type Profile,
+} from "@/data"
 import { useLanguage } from "@/i18n"
 
 import { EditProfileDialog } from "./edit-profile-dialog"
@@ -23,6 +28,9 @@ export type ProfilePageProps = {
   onBack?: () => void
   onSaveProfile?: (next: Profile) => void
   onNavigate?: (href: string) => void
+  likedIds?: ReadonlySet<string>
+  onToggleLike?: (id: string) => void
+  onOpenPost?: (post: FeedPost) => void
 }
 
 const tabTriggerClass =
@@ -101,6 +109,9 @@ export function ProfilePage({
   onBack,
   onSaveProfile,
   onNavigate,
+  likedIds,
+  onToggleLike,
+  onOpenPost,
 }: ProfilePageProps) {
   const { t } = useLanguage()
   const [editOpen, setEditOpen] = useState(false)
@@ -162,7 +173,13 @@ export function ProfilePage({
               ) : (
                 <div className="flex flex-col gap-3">
                   {posts.map((post) => (
-                    <FeedCard key={post.id} post={post} full />
+                    <HomeFeedCard
+                      key={post.id}
+                      post={post}
+                      liked={likedIds?.has(post.id)}
+                      onToggleLike={onToggleLike}
+                      onOpenPost={onOpenPost}
+                    />
                   ))}
                 </div>
               )}

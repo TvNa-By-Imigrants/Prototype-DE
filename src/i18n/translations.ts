@@ -1,3 +1,4 @@
+import type { FeedFilter } from "../data/feed"
 import { en, type TranslationDictionary } from "./en"
 import { km } from "./km"
 
@@ -23,4 +24,14 @@ export function translate(language: Language, key: TranslationKey): string {
   const sectionDict = dict[section] as Record<string, string> | undefined
   const fallbackDict = translations.en[section] as Record<string, string> | undefined
   return sectionDict?.[item] ?? fallbackDict?.[item] ?? key
+}
+
+/** Feed filter chips and image tags use flat keys — TranslationKey is 2 levels. */
+export const feedCategoryKey: Record<FeedFilter, TranslationKey> = {
+  all: "feed.categoryAll",
+  food: "feed.categoryFood",
+  cafe: "feed.categoryCafe",
+  events: "feed.categoryEvents",
+  volunteer: "feed.categoryVolunteer",
+  nightlife: "feed.categoryNightlife",
 }

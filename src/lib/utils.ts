@@ -1,1 +1,10 @@
 export { cn } from "cn"
+
+/** 2400 -> 2.4k. Used by the feed's like/comment counts and the views meta. */
+export function formatCount(count: number): string {
+  if (count >= 1000) {
+    const k = count / 1000
+    return `${k % 1 === 0 ? k.toFixed(0) : k.toFixed(1)}k`
+  }
+  return String(count)
+}

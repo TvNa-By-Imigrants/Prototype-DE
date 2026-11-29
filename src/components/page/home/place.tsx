@@ -1,9 +1,14 @@
 import { useState } from "react"
 import { FlameIcon, SparklesIcon } from "lucide-react"
 
-import { FeedCard, PlaceCard } from "@/components/cards"
+import { HomeFeedCard, PlaceCard } from "@/components/cards"
 import { PlaceDetailDialog } from "@/components/page/place-detail"
-import { feedPosts, partneredPlaces, type PlaceItem } from "@/data"
+import {
+  feedPosts,
+  partneredPlaces,
+  type FeedPost,
+  type PlaceItem,
+} from "@/data"
 import { useLanguage } from "@/i18n"
 
 import { HeroBanner } from "./hero-banner"
@@ -15,6 +20,9 @@ export type HomeProps = {
   onAddToPlan?: (place: PlaceItem) => void
   onGoNow?: (place: PlaceItem) => void
   onOpenAuthor?: (handle: string) => void
+  likedIds?: ReadonlySet<string>
+  onToggleLike?: (id: string) => void
+  onOpenPost?: (post: FeedPost) => void
 }
 
 /**
@@ -29,6 +37,9 @@ export function Place({
   onAddToPlan,
   onGoNow,
   onOpenAuthor,
+  likedIds,
+  onToggleLike,
+  onOpenPost,
 }: HomeProps) {
   const { t } = useLanguage()
   const [dialogPlace, setDialogPlace] = useState<PlaceItem | null>(null)
@@ -63,10 +74,13 @@ export function Place({
         />
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {homeFeedPosts.map((post) => (
-            <FeedCard
+            <HomeFeedCard
               key={post.id}
               post={post}
+              liked={likedIds?.has(post.id)}
+              onToggleLike={onToggleLike}
               onOpenAuthor={onOpenAuthor}
+              onOpenPost={onOpenPost}
             />
           ))}
         </div>
