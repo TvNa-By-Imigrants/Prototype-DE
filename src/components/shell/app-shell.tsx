@@ -84,7 +84,11 @@ export function AppShell({
         {children}
       </main>
       {!hideBottomNav && (
-        <BottomNav active={active} onActiveChange={handleActiveChange} />
+        <BottomNav
+          active={active}
+          onActiveChange={handleActiveChange}
+          onCreatePost={onCreatePost}
+        />
       )}
     </div>
   )

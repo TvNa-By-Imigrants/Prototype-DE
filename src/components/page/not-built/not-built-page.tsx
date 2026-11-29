@@ -13,13 +13,20 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { useLanguage, type TranslationKey } from "@/i18n"
-import { navItems } from "@/components/shell/nav"
 
 const pageIcons: Record<string, LucideIcon> = {
   "/plan": CalendarDaysIcon,
   "/map": MapIcon,
   "/feed": RssIcon,
   "/place": MapPinIcon,
+}
+
+/** `/map` has no nav slot any more but still needs its name here. */
+const pageLabels: Record<string, TranslationKey> = {
+  "/plan": "nav.plan",
+  "/map": "nav.map",
+  "/feed": "nav.feed",
+  "/place": "nav.place",
 }
 
 export type NotBuiltPageProps = {
@@ -31,8 +38,8 @@ export type NotBuiltPageProps = {
 export function NotBuiltPage({ pageHref, pageName, onNavigate }: NotBuiltPageProps) {
   const { t } = useLanguage()
 
-  const matchedItem = pageHref ? navItems.find((item) => item.href === pageHref) : null
-  const localizedPageName = pageName ?? (matchedItem ? t(matchedItem.labelKey as TranslationKey) : null)
+  const labelKey = pageHref ? pageLabels[pageHref] : undefined
+  const localizedPageName = pageName ?? (labelKey ? t(labelKey) : null)
   const Icon = (pageHref && pageIcons[pageHref]) || ConstructionIcon
 
   return (
