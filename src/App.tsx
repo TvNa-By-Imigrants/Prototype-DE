@@ -2,6 +2,7 @@ import { useState } from "react"
 
 import {
   AuthDialog,
+  CreatePostDialog,
   Home,
   LogoutDialog,
   NotBuiltPage,
@@ -30,6 +31,7 @@ function App() {
   const [authMode, setAuthMode] = useState<AuthMode | null>(null)
   const [signedIn, setSignedIn] = useState(false)
   const [logoutOpen, setLogoutOpen] = useState(false)
+  const [composerOpen, setComposerOpen] = useState(false)
   const [user, setUser] = useState<Profile>(seedUser)
 
   const handleNavChange = (href: string) => {
@@ -74,6 +76,7 @@ function App() {
         onSignOut={() => setLogoutOpen(true)}
         onOpenProfile={() => openProfile(user.handle)}
         onOpenSettings={() => handleNavChange("/settings")}
+        onCreatePost={() => setComposerOpen(true)}
       >
         {selectedPlace ? (
           <PlaceDetailPage
@@ -137,6 +140,12 @@ function App() {
           setAuthMode(null)
           setActive("/")
         }}
+      />
+
+      <CreatePostDialog
+        open={composerOpen}
+        author={{ name: user.name, avatar: user.avatar }}
+        onOpenChange={setComposerOpen}
       />
 
       <LogoutDialog

@@ -14,6 +14,7 @@ export type AppShellProps = {
   onSignOut?: () => void
   onOpenProfile?: () => void
   onOpenSettings?: () => void
+  onCreatePost?: () => void
 }
 
 /**
@@ -35,6 +36,7 @@ export function AppShell({
   onSignOut,
   onOpenProfile,
   onOpenSettings,
+  onCreatePost,
 }: AppShellProps) {
   const [internalActive, setInternalActive] = useState("/")
   const active = controlledActive ?? internalActive
@@ -76,6 +78,7 @@ export function AppShell({
         onSignOut={onSignOut}
         onOpenProfile={onOpenProfile}
         onOpenSettings={onOpenSettings}
+        onCreatePost={onCreatePost}
       />
       <main className="mx-auto w-full max-w-7xl flex-1 pt-6 pb-24 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] lg:pt-8 lg:pb-10 sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]">
         {children}

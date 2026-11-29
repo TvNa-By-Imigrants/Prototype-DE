@@ -4,6 +4,7 @@ import {
   MoonIcon,
   SearchIcon,
   SettingsIcon,
+  SquarePenIcon,
   SunIcon,
   UserIcon,
   XIcon,
@@ -148,6 +149,7 @@ function AuthButtons({
   onSignOut,
   onOpenProfile,
   onOpenSettings,
+  onCreatePost,
 }: {
   size?: "sm" | "lg"
   signedIn?: boolean
@@ -156,6 +158,7 @@ function AuthButtons({
   onSignOut?: () => void
   onOpenProfile?: () => void
   onOpenSettings?: () => void
+  onCreatePost?: () => void
 }) {
   const { t } = useLanguage()
 
@@ -189,6 +192,10 @@ function AuthButtons({
               </span>
               <span className="truncate font-normal">@{user.handle}</span>
             </DropdownMenuLabel>
+            <DropdownMenuItem onClick={onCreatePost}>
+              <SquarePenIcon />
+              {t("createPost.title")}
+            </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={onOpenProfile}>
@@ -243,6 +250,7 @@ export type HeaderProps = NavProps & {
   onSignOut?: () => void
   onOpenProfile?: () => void
   onOpenSettings?: () => void
+  onCreatePost?: () => void
 }
 
 /**
@@ -259,6 +267,7 @@ export function Header({
   onSignOut,
   onOpenProfile,
   onOpenSettings,
+  onCreatePost,
 }: HeaderProps) {
   return (
     <header ref={ref} className="sticky top-0 z-40 border-b border-border bg-card">
@@ -279,6 +288,7 @@ export function Header({
             onSignOut={onSignOut}
             onOpenProfile={onOpenProfile}
             onOpenSettings={onOpenSettings}
+            onCreatePost={onCreatePost}
           />
         </div>
       </div>
@@ -296,6 +306,7 @@ export function Header({
               onSignOut={onSignOut}
               onOpenProfile={onOpenProfile}
               onOpenSettings={onOpenSettings}
+              onCreatePost={onCreatePost}
             />
             <LanguageSwitcher />
           </div>

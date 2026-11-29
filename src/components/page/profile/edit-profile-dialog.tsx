@@ -10,6 +10,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  dialogSheetClass,
 } from "@/components/ui/dialog"
 import {
   Field,
@@ -106,7 +107,7 @@ export function EditProfileDialog({
       <DialogContent
         className={cn(
           "gap-0 overflow-hidden p-0",
-          "max-sm:h-dvh max-sm:max-h-dvh max-sm:w-screen max-sm:max-w-none max-sm:rounded-none max-sm:border-0",
+          dialogSheetClass,
           "sm:w-[calc(100vw-2rem)] sm:max-w-[460px]"
         )}
       >
