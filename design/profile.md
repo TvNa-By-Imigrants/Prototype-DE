@@ -193,6 +193,8 @@ No new colours, no hardcoded hex, no stock cover photo. `bg-linear-to-br from-se
 
 Friends/requests, Story, Reels, the post composer, filter chips on Posts, the `⋯` overflow menu, cover-photo editing, and a Photos tab. Each needs a feature TvNa does not have, and a tab that leads nowhere is worse than a missing tab. Photos in particular would be a duplicate of the posts grid.
 
+The composer exception: `design/create-post.md` (`DE-402`) adds one, but as a **modal reached from the avatar dropdown** — not as a strip on this page. The profile stays a reading surface; nothing here changes.
+
 Also skipped: **viewport-edge bleed** for the cover. Facebook's runs to the window edge; ours runs to the column edge, because true bleed needs negative margins inside the shell's padded `<main>` and at 390px would buy 16px per side for a fragile layout.
 
 ## 9. Open questions for build

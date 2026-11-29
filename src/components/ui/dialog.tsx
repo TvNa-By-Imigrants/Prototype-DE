@@ -34,6 +34,13 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) 
   )
 }
 
+/**
+ * Full-screen sheet on phones, card on desktop. Shared by every form dialog so
+ * the mobile behaviour cannot drift between them — append to `DialogContent`.
+ */
+const dialogSheetClass =
+  "max-sm:h-dvh max-sm:max-h-dvh max-sm:w-screen max-sm:max-w-none max-sm:rounded-none max-sm:border-0"
+
 function DialogContent({
   className,
   children,
@@ -123,4 +130,5 @@ export {
   DialogFooter,
   DialogTitle,
   DialogDescription,
+  dialogSheetClass,
 }
