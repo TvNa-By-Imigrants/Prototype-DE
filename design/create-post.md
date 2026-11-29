@@ -1,7 +1,7 @@
 # Create Post — Composer Modal (`DE-402`)
 
 **Status:** Design hand-off, implemented as a working prototype.
-**Form:** a **modal dialog**, not a route. Opened from **Create post** in the signed-in avatar dropdown (`Header` → `AppShell` → `App.tsx`), so it works from every page and needs no new chrome. Visitors never see the entry point — the dropdown only exists once signed in.
+**Form:** a **modal dialog**, not a route. Two entry points, both always visible: the **filled `+` in the middle of the mobile bottom bar** and a **Create post button in the desktop header** (`nav.tsx` / `header.tsx` → `AppShell` → `App.tsx`). It works from every page and needs no new chrome. Tapping while signed out opens the auth dialog instead — the signed-in avatar dropdown no longer carries a Create post item.
 **Files:** `src/components/page/create-post/{create-post-dialog.tsx,photos.ts,types.ts,photos.check.ts}`, `src/i18n/{en,km}.ts` (`createPost.*`), `src/components/shell/{header,app-shell}.tsx`, `src/App.tsx`.
 **Scope:** UI/UX only. No upload endpoint, no persistence — submit shows a success toast and closes.
 

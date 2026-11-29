@@ -2,9 +2,9 @@ import {
   GlobeIcon,
   LogOutIcon,
   MoonIcon,
+  PlusIcon,
   SearchIcon,
   SettingsIcon,
-  SquarePenIcon,
   SunIcon,
   UserIcon,
   XIcon,
@@ -149,7 +149,6 @@ function AuthButtons({
   onSignOut,
   onOpenProfile,
   onOpenSettings,
-  onCreatePost,
 }: {
   size?: "sm" | "lg"
   signedIn?: boolean
@@ -158,7 +157,6 @@ function AuthButtons({
   onSignOut?: () => void
   onOpenProfile?: () => void
   onOpenSettings?: () => void
-  onCreatePost?: () => void
 }) {
   const { t } = useLanguage()
 
@@ -192,10 +190,6 @@ function AuthButtons({
               </span>
               <span className="truncate font-normal">@{user.handle}</span>
             </DropdownMenuLabel>
-            <DropdownMenuItem onClick={onCreatePost}>
-              <SquarePenIcon />
-              {t("createPost.title")}
-            </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={onOpenProfile}>
@@ -269,6 +263,8 @@ export function Header({
   onOpenSettings,
   onCreatePost,
 }: HeaderProps) {
+  const { t } = useLanguage()
+
   return (
     <header ref={ref} className="sticky top-0 z-40 border-b border-border bg-card">
       {/* Desktop */}
@@ -281,6 +277,12 @@ export function Header({
           <SearchBar className="w-64" />
           <ThemeToggle />
           <LanguageSwitcher />
+          {/* Always visible, so the header never reflows on sign-in; visitors
+              are gated by `App`, which opens login instead of the composer. */}
+          <Button onClick={onCreatePost}>
+            <PlusIcon data-icon="inline-start" />
+            <span>{t("createPost.title")}</span>
+          </Button>
           <AuthButtons
             signedIn={signedIn}
             user={user}
@@ -288,7 +290,6 @@ export function Header({
             onSignOut={onSignOut}
             onOpenProfile={onOpenProfile}
             onOpenSettings={onOpenSettings}
-            onCreatePost={onCreatePost}
           />
         </div>
       </div>
@@ -306,7 +307,6 @@ export function Header({
               onSignOut={onSignOut}
               onOpenProfile={onOpenProfile}
               onOpenSettings={onOpenSettings}
-              onCreatePost={onCreatePost}
             />
             <LanguageSwitcher />
           </div>

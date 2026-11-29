@@ -37,7 +37,8 @@
 │ └─────────────────────────────────────┘ │
 ├─────────────────────────────────────────┤
 │ Fixed Bottom Navigation Bar (lg:hidden) │
-│ [Home]  [Place]  [Plan]  [Map]  [Feed]  │
+│ [Home] [Place]  [+]  [Plan]  [Feed]     │
+│                  ↑ create post (filled)  │
 └─────────────────────────────────────────┘
 ```
 
@@ -47,8 +48,8 @@
 ┌─────────────────────────────────────────────────────────────────────────┐
 │ Desktop Header (Single unified row, sticky top-0, z-40)                 │
 │ ┌─────────────────────────────────────────────────────────────────────┐ │
-│ │ [Logo]  [Home] [Place] [Plan] [Map] [Feed]                          │ │
-│ │                             [🔍 Search…] [Lang: KM/EN] [☀] [Login]  │ │
+│ │ [Logo]  [Home] [Place] [Plan] [Feed]                                │ │
+│ │            [🔍 Search…] [☀] [KM] [+ Create post] [Login] [Register] │ │
 │ └─────────────────────────────────────────────────────────────────────┘ │
 ├─────────────────────────────────────────────────────────────────────────┤
 │ Centered Main Container (max-w-7xl, px-4, pb-10)                        │
@@ -76,9 +77,12 @@
 ### Key Responsive Shell Rules
 
 1. **Navigation Order & Route Parity:**
-   - 5 primary destinations: **Home** (`/`), **Place** (`/place`), **Plan** (`/plan`), **Map** (`/map`), **Feed** (`/feed`).
+   - 4 primary destinations: **Home** (`/`), **Place** (`/place`), **Plan** (`/plan`), **Feed** (`/feed`).
+   - **Create post is not a destination** — it opens the composer dialog (`design/create-post.md`). On mobile it takes the middle cell of the 5-cell bar, between Place and Plan, as a filled `size-9` rounded square with a `Plus` icon and no text label (the TikTok shape). On desktop it is a filled button in the right-hand header cluster, before the auth controls.
+   - `/map` is still a page (Home and place detail link to it) but has **no bar slot**; `NotBuiltPage` resolves its name from a local table rather than `navItems`.
    - Fixed bottom bar on mobile (`lg:hidden`).
    - Promoted directly to the top horizontal header on desktop (`hidden lg:flex`).
+   - **Signed out, both entry points open the login dialog** instead of the composer. The buttons are always rendered, so the bar and header never reflow on sign-in.
 2. **Header Consolidation:**
    - Mobile: 2 rows (top: Logo + Auth + Lang; bottom: Search input + Theme switch).
    - Desktop: Single consolidated row with brand logo, nav links, search input, theme toggle, language dropdown (`KM` / `EN`), and login/register actions.

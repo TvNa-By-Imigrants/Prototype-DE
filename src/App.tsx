@@ -76,7 +76,8 @@ function App() {
         onSignOut={() => setLogoutOpen(true)}
         onOpenProfile={() => openProfile(user.handle)}
         onOpenSettings={() => handleNavChange("/settings")}
-        onCreatePost={() => setComposerOpen(true)}
+        // One gate for both entry points: visitors get the login dialog.
+        onCreatePost={() => (signedIn ? setComposerOpen(true) : openAuth("login"))}
       >
         {selectedPlace ? (
           <PlaceDetailPage
