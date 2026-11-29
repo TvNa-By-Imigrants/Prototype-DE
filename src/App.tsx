@@ -3,6 +3,7 @@ import { useState } from "react"
 import {
   AuthDialog,
   CreatePostDialog,
+  FeedShell,
   Home,
   LogoutDialog,
   NotBuiltPage,
@@ -112,6 +113,8 @@ function App() {
             onSaveProfile={setUser}
             onSignOut={() => setLogoutOpen(true)}
           />
+        ) : active === "/feed" ? (
+          <FeedShell onOpenAuthor={handleOpenAuthor} />
         ) : active === "/" ? (
           <Home
             onNavigate={setActive}
