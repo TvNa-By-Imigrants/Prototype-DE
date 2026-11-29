@@ -1,5 +1,6 @@
 export * from "./auth"
 export * from "./create-post"
+export * from "./feed"
 export * from "./home"
 export * from "./not-built"
 export * from "./place"

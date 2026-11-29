@@ -17,6 +17,8 @@ export type FeedPost = {
   title: string
   description: string
   location?: string
+  /** Optional link to the canonical place record for rich feed metadata. */
+  placeId?: string
   timestamp?: string
   tags?: string[]
   author: FeedAuthor
@@ -62,6 +64,7 @@ export const feedPosts: FeedPost[] = [
     title: "WalkStreet Riverside",
     description: "Tv walk street pherk cocktail jis tuk pel weekend — riverside night vibes hit different.",
     location: "Sisowath Quay",
+    placeId: "sisowath-riverside",
     timestamp: "6h ago",
     tags: ["#Riverside", "#Cocktails", "#Weekend"],
     author: {
@@ -78,6 +81,7 @@ export const feedPosts: FeedPost[] = [
     title: "Tatsuya Bookstore Cafe Matcha",
     description: "Pherk matcha open your macbook listen to CAS on wired earphones and read books — performative boss vibes.",
     location: "BKK1, Street 240",
+    placeId: "tsutaya-bkk1",
     timestamp: "8h ago",
     tags: ["#Matcha", "#CoffeeShop", "#StudySpot"],
     author: {
@@ -94,6 +98,7 @@ export const feedPosts: FeedPost[] = [
     title: "Koh Norea Evening Walk",
     description: "Evening stroll after assignments and exams — watching the sun dip behind the bridge with zero stress.",
     location: "Koh Norea Promenade",
+    placeId: "kohnorea-riverside",
     timestamp: "12h ago",
     tags: ["#KohNorea", "#EveningWalk", "#Sunset"],
     author: {
@@ -110,6 +115,7 @@ export const feedPosts: FeedPost[] = [
     title: "Kaixin Hotpot with the Squad",
     description: "Hotpot zin at Fun Mall. Double-broth setup and endless dipping sauces before a movie night.",
     location: "Fun Mall, Toul Kork",
+    placeId: "kaixin-hotpot",
     timestamp: "1d ago",
     tags: ["#Hotpot", "#Dinner", "#FunMall"],
     author: {
@@ -126,6 +132,7 @@ export const feedPosts: FeedPost[] = [
     title: "Coconut Park Cycling Sunday",
     description: "Breezy bike track and morning cold brew by the river. Great place to recharge before Monday.",
     location: "Coconut Park, Koh Pich",
+    placeId: "coconut-park-cafe",
     timestamp: "2d ago",
     tags: ["#Park", "#Cycling", "#KohPich"],
     author: {
@@ -142,6 +149,7 @@ export const feedPosts: FeedPost[] = [
     title: "Playroom Toul Kork High Score",
     description: "Rhythm arcade machines and Mario Kart with friends. AC is icy cold on hot afternoons.",
     location: "Playroom, Toul Kork",
+    placeId: "playroom-arcade",
     timestamp: "3d ago",
     tags: ["#Arcade", "#Gaming", "#ToulKork"],
     author: {
